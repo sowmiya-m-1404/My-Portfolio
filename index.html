@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sowmiya M | Full Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#050d1a;
+  --dark:#0a1628;
+  --card:#0f1f38;
+  --blue:#1e5fa8;
+  --accent:#3b82f6;
+  --bright:#60a5fa;
+  --sky:#93c5fd;
+  --white:#f8fafc;
+  --gray:#94a3b8;
+  --lgray:#64748b;
+  --border:rgba(59,130,246,0.15);
+  --glow:rgba(59,130,246,0.3);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--dark);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(5,13,26,0.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 60px;height:64px;
+}
+.logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;letter-spacing:2px;}
+.logo .dot{color:var(--accent);}
+nav ul{display:flex;gap:36px;list-style:none;}
+nav a{color:var(--gray);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.5px;transition:color 0.3s;position:relative;}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--accent);transition:width 0.3s;}
+nav a:hover{color:var(--white);}
+nav a:hover::after{width:100%;}
+.nav-cta{background:var(--accent);color:white!important;padding:8px 20px;border-radius:6px;font-weight:600!important;}
+.nav-cta::after{display:none!important;}
+.nav-cta:hover{background:#2563eb!important;color:white!important;}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px 60px 60px;position:relative;overflow:hidden;
+  background:var(--navy);
+}
+.grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(59,130,246,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,0.04) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.glow-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.15;}
+.orb1{width:600px;height:600px;background:var(--accent);top:-200px;right:-150px;}
+.orb2{width:400px;height:400px;background:#7c3aed;bottom:-100px;left:-100px;}
+.orb3{width:250px;height:250px;background:var(--bright);top:50%;left:45%;}
+
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:80px;align-items:center;max-width:1200px;margin:0 auto;width:100%;z-index:1;}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);
+  color:var(--bright);font-size:12.5px;font-weight:600;
+  padding:6px 16px;border-radius:20px;margin-bottom:24px;letter-spacing:0.5px;
+}
+.badge-dot{width:6px;height:6px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(52px,6vw,82px);
+  line-height:1.0;margin-bottom:8px;
+  background:linear-gradient(135deg,#fff 0%,var(--sky) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-role{
+  font-size:18px;color:var(--accent);font-weight:600;
+  margin-bottom:20px;letter-spacing:0.5px;
+}
+.hero-desc{font-size:15px;color:var(--gray);line-height:1.85;margin-bottom:36px;max-width:500px;}
+
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:48px;}
+.btn-glow{
+  background:var(--accent);color:white;padding:13px 28px;
+  border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;
+  box-shadow:0 0 30px var(--glow);transition:all 0.3s;letter-spacing:0.3px;
+}
+.btn-glow:hover{background:#2563eb;box-shadow:0 0 50px var(--glow);transform:translateY(-2px);}
+.btn-ghost{
+  border:1px solid var(--border);color:var(--gray);padding:13px 28px;
+  border-radius:8px;text-decoration:none;font-weight:500;font-size:14px;transition:all 0.3s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--white);background:rgba(59,130,246,0.08);}
+
+.hero-stats{display:flex;gap:32px;}
+.hstat{border-left:2px solid var(--border);padding-left:20px;}
+.hstat-num{font-family:'Playfair Display',serif;font-size:32px;color:var(--bright);font-weight:900;line-height:1;}
+.hstat-label{font-size:11px;color:var(--lgray);margin-top:4px;letter-spacing:0.5px;text-transform:uppercase;}
+
+/* HERO RIGHT CARD */
+.hero-card{
+  background:linear-gradient(145deg,rgba(15,31,56,0.9),rgba(10,22,40,0.95));
+  border:1px solid var(--border);border-radius:24px;padding:32px;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 60px rgba(59,130,246,0.08);
+}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.card-header{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.card-avatar{
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(135deg,var(--accent),var(--sky));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:white;
+  box-shadow:0 4px 20px var(--glow);
+}
+.card-name{font-size:17px;font-weight:700;color:var(--white);}
+.card-title{font-size:12px;color:var(--accent);margin-top:2px;}
+.card-info{display:flex;flex-direction:column;gap:12px;}
+.info-row{display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(59,130,246,0.06);border-radius:10px;border:1px solid rgba(59,130,246,0.1);}
+.info-icon{font-size:15px;width:20px;text-align:center;}
+.info-text{font-size:12.5px;color:var(--gray);}
+.info-val{font-size:12.5px;color:var(--white);font-weight:500;margin-left:auto;}
+.card-skills{margin-top:20px;}
+.skill-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+.schip{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--bright);padding:5px 12px;border-radius:8px;font-size:11.5px;font-weight:600;}
+.card-label{font-size:11px;color:var(--lgray);text-transform:uppercase;letter-spacing:1px;margin-bottom:0;}
+
+/* SECTIONS */
+.section{padding:100px 60px;}
+.s-inner{max-width:1200px;margin:0 auto;}
+.s-tag{font-size:11.5px;font-weight:700;letter-spacing:2.5px;color:var(--accent);text-transform:uppercase;margin-bottom:12px;}
+.s-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,44px);color:var(--white);margin-bottom:56px;line-height:1.15;}
+.s-title span{background:linear-gradient(135deg,var(--accent),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* ABOUT */
+#about{background:var(--dark);}
+.about-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:72px;align-items:center;}
+.about-left{position:relative;}
+.about-card{
+  background:linear-gradient(145deg,var(--card),var(--dark));
+  border:1px solid var(--border);border-radius:24px;padding:36px;
+  position:relative;overflow:hidden;
+}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.about-avatar{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,var(--accent),var(--sky));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:white;box-shadow:0 8px 32px var(--glow);margin-bottom:20px;}
+.about-card h3{font-size:20px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.about-card .sub{font-size:13px;color:var(--accent);margin-bottom:24px;}
+.ainfo{display:flex;flex-direction:column;gap:10px;}
+.arow{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(59,130,246,0.05);border-radius:9px;border:1px solid rgba(59,130,246,0.08);}
+.arow span:first-child{font-size:14px;width:18px;}
+.arow span:last-child{font-size:12.5px;color:var(--gray);}
+.about-text p{font-size:15px;color:var(--gray);line-height:1.9;margin-bottom:18px;}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+.chip{background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);color:var(--bright);padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;}
+
+/* SKILLS */
+#skills{background:var(--navy);}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.sk-card{
+  background:linear-gradient(145deg,var(--card),var(--dark));
+  border:1px solid var(--border);border-radius:18px;padding:24px 20px;
+  transition:all 0.4s;position:relative;overflow:hidden;
+}
+.sk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity 0.4s;}
+.sk-card:hover{border-color:rgba(59,130,246,0.4);transform:translateY(-6px);box-shadow:0 20px 60px rgba(59,130,246,0.1);}
+.sk-card:hover::before{opacity:1;}
+.sk-icon{font-size:28px;margin-bottom:14px;}
+.sk-name{font-size:14px;font-weight:700;color:var(--white);margin-bottom:12px;}
+.sk-bar-bg{background:rgba(255,255,255,0.06);border-radius:8px;height:5px;overflow:hidden;margin-bottom:6px;}
+.sk-bar{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--sky));}
+.sk-pct{font-size:11px;color:var(--lgray);text-align:right;}
+
+/* CERTIFICATIONS */
+#certifications{background:var(--dark);}
+.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.cert-card{
+  background:linear-gradient(145deg,var(--card),var(--dark));
+  border:1px solid var(--border);border-radius:20px;padding:30px;
+  display:flex;gap:20px;align-items:flex-start;
+  transition:all 0.4s;position:relative;overflow:hidden;
+}
+.cert-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--accent),var(--sky));}
+.cert-card:hover{border-color:rgba(59,130,246,0.4);transform:translateY(-4px);box-shadow:0 20px 60px rgba(59,130,246,0.1);}
+.cert-icon-wrap{width:52px;height:52px;border-radius:14px;background:rgba(59,130,246,0.12);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;border:1px solid rgba(59,130,246,0.2);}
+.cert-body h4{font-size:15px;font-weight:700;color:var(--white);margin-bottom:5px;}
+.cert-org{font-size:13px;color:var(--accent);font-weight:600;margin-bottom:5px;}
+.cert-meta{font-size:12px;color:var(--lgray);}
+.cert-badge{display:inline-block;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.3);color:#86efac;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:600;margin-top:8px;}
+
+/* PROJECTS */
+#projects{background:var(--navy);}
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.proj-card{
+  background:linear-gradient(145deg,var(--card),var(--dark));
+  border:1px solid var(--border);border-radius:22px;overflow:hidden;
+  transition:all 0.4s;
+}
+.proj-card:hover{border-color:rgba(59,130,246,0.4);transform:translateY(-6px);box-shadow:0 24px 60px rgba(59,130,246,0.12);}
+.proj-top{
+  background:linear-gradient(135deg,#0a1628,#0f2444);
+  padding:28px 28px 24px;border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.proj-top::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:radial-gradient(circle,rgba(59,130,246,0.15),transparent);border-radius:50%;}
+.proj-emoji{font-size:36px;margin-bottom:14px;}
+.proj-title{font-size:18px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.proj-sub{font-size:12.5px;color:var(--lgray);}
+.proj-body{padding:24px 28px;}
+.proj-desc{font-size:13.5px;color:var(--gray);line-height:1.75;margin-bottom:18px;}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px;}
+.tag{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--bright);padding:4px 11px;border-radius:7px;font-size:11.5px;font-weight:600;}
+.proj-links{display:flex;gap:12px;}
+.plink{display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;font-size:13px;font-weight:600;padding:8px 16px;border:1px solid rgba(59,130,246,0.2);border-radius:8px;transition:all 0.3s;}
+.plink:hover{background:rgba(59,130,246,0.1);border-color:var(--accent);transform:translateX(3px);}
+
+/* EXPERIENCE */
+#experience{background:var(--dark);}
+.exp-grid{display:flex;flex-direction:column;gap:20px;}
+.exp-card{
+  background:linear-gradient(145deg,var(--card),var(--dark));
+  border:1px solid var(--border);border-radius:20px;padding:28px 32px;
+  display:grid;grid-template-columns:auto 1fr;gap:24px;
+  transition:all 0.4s;
+}
+.exp-card:hover{border-color:rgba(59,130,246,0.4);box-shadow:0 16px 50px rgba(59,130,246,0.08);}
+.exp-icon{width:52px;height:52px;border-radius:14px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.exp-right{}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px;}
+.exp-company{font-size:17px;font-weight:700;color:var(--white);}
+.exp-badge{background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);color:var(--bright);padding:4px 12px;border-radius:8px;font-size:12px;font-weight:600;}
+.exp-role{font-size:13.5px;color:var(--accent);font-weight:600;margin-bottom:3px;}
+.exp-date{font-size:12px;color:var(--lgray);margin-bottom:14px;}
+.exp-list{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:7px;}
+.exp-list li{font-size:13.5px;color:var(--gray);line-height:1.6;display:flex;align-items:flex-start;gap:8px;}
+.exp-list li::before{content:'→';color:var(--accent);font-weight:700;flex-shrink:0;margin-top:1px;}
+
+/* CONTACT */
+#contact{background:var(--navy);padding:100px 60px;}
+.contact-inner{max-width:1200px;margin:0 auto;}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:72px;align-items:start;}
+.contact-left .s-title{margin-bottom:16px;}
+.contact-desc{font-size:15px;color:var(--gray);line-height:1.85;margin-bottom:40px;}
+.clinks{display:flex;flex-direction:column;gap:14px;}
+.clink{
+  display:flex;align-items:center;gap:14px;padding:16px 20px;
+  background:rgba(59,130,246,0.05);border:1px solid var(--border);border-radius:14px;
+  text-decoration:none;color:var(--white);transition:all 0.3s;
+}
+.clink:hover{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.4);transform:translateX(6px);}
+.clink-icon{font-size:20px;width:28px;text-align:center;}
+.clink-info{}
+.clink-label{font-size:11px;color:var(--lgray);text-transform:uppercase;letter-spacing:1px;}
+.clink-val{font-size:13.5px;color:var(--white);font-weight:500;margin-top:2px;}
+.contact-card{
+  background:linear-gradient(145deg,var(--card),var(--dark));
+  border:1px solid var(--border);border-radius:24px;padding:36px;
+  position:relative;overflow:hidden;
+}
+.contact-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+.contact-card h3{font-size:20px;font-weight:700;color:var(--white);margin-bottom:8px;}
+.contact-card p{font-size:13.5px;color:var(--gray);margin-bottom:28px;line-height:1.7;}
+.open-badge{display:flex;align-items:center;gap:8px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:12px;padding:14px 18px;margin-bottom:16px;}
+.open-dot{width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite;flex-shrink:0;}
+.open-text{font-size:13px;color:#86efac;font-weight:600;}
+.avail-text{font-size:12.5px;color:var(--lgray);}
+
+/* FOOTER */
+footer{background:#03080f;border-top:1px solid var(--border);padding:24px 60px;display:flex;justify-content:space-between;align-items:center;}
+.f-left{font-size:13px;color:var(--lgray);}
+.f-left span{color:var(--accent);}
+.f-right{font-size:12.5px;color:var(--lgray);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:1024px){
+  nav{padding:0 24px;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-card{display:none;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:repeat(2,1fr);}
+  .section{padding:72px 24px;}
+  #hero{padding:120px 24px 60px;}
+  footer{padding:20px 24px;flex-direction:column;gap:8px;text-align:center;}
+}
+@media(max-width:640px){
+  nav ul{gap:16px;}
+  .proj-grid,.cert-grid{grid-template-columns:1fr;}
+  .skills-grid{grid-template-columns:repeat(2,1fr);}
+  .hero-stats{gap:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">S<span class="dot">.</span>M</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
+  <div class="glow-orb orb3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="badge-dot"></span> Available for Internship</div>
+      <h1 class="hero-name">Sowmiya M</h1>
+      <div class="hero-role">Full Stack Developer · Building Web Apps with HTML, CSS, JS & MySQL</div>
+      <p class="hero-desc">B.Tech IT Student at Thangavelu Engineering College, Anna University (CGPA 7.9). Passionate about building end-to-end web applications — from pixel-perfect frontends to robust backends — using modern full stack technologies.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-glow">View Projects →</a>
+        <a href="#contact" class="btn-ghost">Get In Touch</a>
+        <a href="https://github.com/sowmiya-m-1404" target="_blank" class="btn-ghost">🐙 GitHub</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">7.9</div><div class="hstat-label">CGPA</div></div>
+        <div class="hstat"><div class="hstat-num">2+</div><div class="hstat-label">Internships</div></div>
+        <div class="hstat"><div class="hstat-num">2</div><div class="hstat-label">Certifications</div></div>
+        <div class="hstat"><div class="hstat-num">2+</div><div class="hstat-label">Projects</div></div>
+      </div>
+    </div>
+
+    <div class="hero-card reveal">
+      <div class="card-header">
+        <div class="card-avatar">SM</div>
+        <div>
+          <div class="card-name">Sowmiya M</div>
+          <div class="card-title">Full Stack Developer</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="info-row"><span class="info-icon">🎓</span><span class="info-text">Thangavelu Engineering College</span></div>
+        <div class="info-row"><span class="info-icon">📅</span><span class="info-text">B.Tech IT · 2023–2027</span><span class="info-val">CGPA 7.9</span></div>
+        <div class="info-row"><span class="info-icon">📍</span><span class="info-text">Chennai, Tamil Nadu</span></div>
+        <div class="info-row"><span class="info-icon">💼</span><span class="info-text">2 Internships Completed</span></div>
+        <div class="info-row"><span class="info-icon">🏆</span><span class="info-text">2 Industry Certifications</span></div>
+      </div>
+      <div class="card-skills">
+        <div class="card-label" style="margin-bottom:10px;margin-top:16px;">Core Skills</div>
+        <div class="skill-chips">
+          <span class="schip">HTML5</span>
+          <span class="schip">CSS3</span>
+          <span class="schip">JavaScript</span>
+          <span class="schip">MySQL</span>
+          <span class="schip">AI</span>
+          <span class="schip">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="s-inner">
+    <div class="about-grid">
+      <div class="about-left reveal">
+        <div class="about-card">
+          <div class="about-avatar">SM</div>
+          <h3>Sowmiya M</h3>
+          <div class="sub">Full Stack Developer & AI Enthusiast</div>
+          <div class="ainfo">
+            <div class="arow"><span>🎓</span><span>Thangavelu Engineering College</span></div>
+            <div class="arow"><span>🏛️</span><span>Anna University</span></div>
+            <div class="arow"><span>📅</span><span>B.Tech IT · 2023 – 2027</span></div>
+            <div class="arow"><span>⭐</span><span>CGPA: 7.9 / 10</span></div>
+            <div class="arow"><span>📍</span><span>Chennai, Tamil Nadu</span></div>
+            <div class="arow"><span>🌐</span><span>Open to Remote & On-site</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="s-tag">About Me</div>
+        <h2 class="s-title">Crafting Digital<br/><span>Experiences</span></h2>
+        <p>I'm a passionate B.Tech Information Technology student with strong hands-on experience in frontend web development and a growing interest in Full Stack technologies. I believe in writing clean, scalable code that creates meaningful user experiences.</p>
+        <p>With two industry internships — in Web Design and Artificial Intelligence & Data Analytics — I bring both creative and analytical skills to every project. Certified by Infosys and NoviTech, I'm constantly evolving as a developer.</p>
+        <div class="chips">
+          <span class="chip">💻 Full Stack</span>
+          <span class="chip">🤖 AI Enthusiast</span>
+          <span class="chip">📊 Data Analytics</span>
+          <span class="chip">🚀 Fast Learner</span>
+          <span class="chip">🎯 Detail Oriented</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="s-inner">
+    <div class="s-tag">Expertise</div>
+    <h2 class="s-title">Technical <span>Skills</span></h2>
+    <div class="skills-grid">
+      <div class="sk-card reveal"><div class="sk-icon">🌐</div><div class="sk-name">HTML5</div><div class="sk-bar-bg"><div class="sk-bar" style="width:92%"></div></div><div class="sk-pct">92%</div></div>
+      <div class="sk-card reveal"><div class="sk-icon">🎨</div><div class="sk-name">CSS3 & Responsive Design</div><div class="sk-bar-bg"><div class="sk-bar" style="width:88%"></div></div><div class="sk-pct">88%</div></div>
+      <div class="sk-card reveal"><div class="sk-icon">⚡</div><div class="sk-name">JavaScript (ES6+)</div><div class="sk-bar-bg"><div class="sk-bar" style="width:72%"></div></div><div class="sk-pct">72%</div></div>
+      <div class="sk-card reveal"><div class="sk-icon">🗄️</div><div class="sk-name">MySQL</div><div class="sk-bar-bg"><div class="sk-bar" style="width:65%"></div></div><div class="sk-pct">65%</div></div>
+      <div class="sk-card reveal"><div class="sk-icon">🤖</div><div class="sk-name">Artificial Intelligence</div><div class="sk-bar-bg"><div class="sk-bar" style="width:60%"></div></div><div class="sk-pct">60%</div></div>
+      <div class="sk-card reveal"><div class="sk-icon">📊</div><div class="sk-name">Data Analytics</div><div class="sk-bar-bg"><div class="sk-bar" style="width:60%"></div></div><div class="sk-pct">60%</div></div>
+      <div class="sk-card reveal"><div class="sk-icon">🐙</div><div class="sk-name">Git & GitHub</div><div class="sk-bar-bg"><div class="sk-bar" style="width:65%"></div></div><div class="sk-pct">65%</div></div>
+      <div class="sk-card reveal"><div class="sk-icon">🔧</div><div class="sk-name">Full Stack Development</div><div class="sk-bar-bg"><div class="sk-bar" style="width:55%"></div></div><div class="sk-pct">55%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="section">
+  <div class="s-inner">
+    <div class="s-tag">Achievements</div>
+    <h2 class="s-title">My <span>Certifications</span></h2>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon-wrap">🏆</div>
+        <div class="cert-body">
+          <h4>Full Stack Development</h4>
+          <div class="cert-org">Infosys Springboard</div>
+          <div class="cert-meta">Industry Recognized · 2026</div>
+          <div class="cert-badge">✓ Verified</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon-wrap">🤖</div>
+        <div class="cert-body">
+          <h4>Artificial Intelligence MasterClass</h4>
+          <div class="cert-org">NoviTech R&D Pvt Ltd</div>
+          <div class="cert-meta">30 Days · ISO 9001:2015 Certified · 2025</div>
+          <div class="cert-badge">✓ Verified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="s-inner">
+    <div class="s-tag">Work</div>
+    <h2 class="s-title">Featured <span>Projects</span></h2>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <div class="proj-emoji">💄</div>
+          <div class="proj-title">GlowUp Beauty Shop</div>
+          <div class="proj-sub">E-Commerce · Frontend</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc">A fully responsive beauty e-commerce website featuring clean product listings, structured UI layout and seamless cross-device experience.</p>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Responsive</span></div>
+          <div class="proj-links">
+            <a href="https://sowmiya-m-1404.github.io/glowUp--Shop/" target="_blank" class="plink">🌐 Live Demo</a>
+            <a href="https://github.com/sowmiya-m-1404" target="_blank" class="plink">🐙 GitHub</a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <div class="proj-emoji">🌐</div>
+          <div class="proj-title">Personal Portfolio</div>
+          <div class="proj-sub">Portfolio · Frontend</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc">A high-level professional portfolio website with smooth animations, responsive navigation and modern dark UI design to showcase skills and projects.</p>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span></div>
+          <div class="proj-links">
+            <a href="https://github.com/sowmiya-m-1404" target="_blank" class="plink">🐙 GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="s-inner">
+    <div class="s-tag">Experience</div>
+    <h2 class="s-title">Internship & <span>Training</span></h2>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-icon">🖥️</div>
+        <div class="exp-right">
+          <div class="exp-top">
+            <div class="exp-company">CodeBind Technologies, Chennai</div>
+            <div class="exp-badge">10 Days</div>
+          </div>
+          <div class="exp-role">Web Design Intern</div>
+          <div class="exp-date">📅 June 2024</div>
+          <ul class="exp-list">
+            <li>Designed and developed responsive web pages using HTML, CSS and JavaScript</li>
+            <li>Applied mobile-first design and cross-browser compatible UI techniques</li>
+            <li>Gained hands-on exposure to professional frontend web design standards</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-card reveal">
+        <div class="exp-icon">🤖</div>
+        <div class="exp-right">
+          <div class="exp-top">
+            <div class="exp-company">NoviTech R&D Pvt Ltd, Chennai</div>
+            <div class="exp-badge">30 Days</div>
+          </div>
+          <div class="exp-role">AI & Data Analytics Intern</div>
+          <div class="exp-date">📅 June – July 2025 · ISO 9001:2015 Certified</div>
+          <ul class="exp-list">
+            <li>Completed 30-Day Artificial Intelligence MasterClass at a certified organisation</li>
+            <li>Analyzed real-world datasets using statistical methods to extract insights</li>
+            <li>Created visual reports and dashboards to present data findings to the team</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="s-tag">Contact</div>
+        <h2 class="s-title">Let's Work<br/><span>Together</span></h2>
+        <p class="contact-desc">I'm actively looking for internship opportunities in Full Stack Development. If you have a role or project that matches my skills, I'd love to hear from you!</p>
+        <div class="clinks">
+          <a href="mailto:sowmiyasowmiya8401@gmail.com" class="clink">
+            <span class="clink-icon">✉️</span>
+            <div class="clink-info"><div class="clink-label">Email</div><div class="clink-val">sowmiyasowmiya8401@gmail.com</div></div>
+          </a>
+          <a href="tel:6379394723" class="clink">
+            <span class="clink-icon">📞</span>
+            <div class="clink-info"><div class="clink-label">Phone</div><div class="clink-val">6379394723</div></div>
+          </a>
+          <a href="https://linkedin.com/in/sowmiya-m-9310b83b9" target="_blank" class="clink">
+            <span class="clink-icon">💼</span>
+            <div class="clink-info"><div class="clink-label">LinkedIn</div><div class="clink-val">sowmiya-m-9310b83b9</div></div>
+          </a>
+          <a href="https://github.com/sowmiya-m-1404" target="_blank" class="clink">
+            <span class="clink-icon">🐙</span>
+            <div class="clink-info"><div class="clink-label">GitHub</div><div class="clink-val">github.com/sowmiya-m-1404</div></div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <h3>Open to Opportunities</h3>
+        <p>Currently seeking Full Stack Developer internship roles where I can contribute, learn and grow.</p>
+        <div class="open-badge"><div class="open-dot"></div><div class="open-text">Available for Internship</div></div>
+        <div class="avail-text">📍 Chennai, Tamil Nadu · Open to Remote</div>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);">
+          <div class="card-label" style="margin-bottom:12px;">Skills I bring</div>
+          <div class="skill-chips">
+            <span class="schip">HTML5</span><span class="schip">CSS3</span>
+            <span class="schip">JavaScript</span><span class="schip">MySQL</span>
+            <span class="schip">AI</span><span class="schip">Git</span>
+            <span class="schip">Full Stack</span><span class="schip">Data Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-left">Designed & Built by <span>Sowmiya M</span> · Full Stack Developer · Chennai</div>
+  <div class="f-right">© 2025 · All Rights Reserved</div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*80); });
+  },{threshold:0.08});
+  reveals.forEach(el=>obs.observe(el));
+
+  const secs = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll',()=>{
+    let cur='';
+    secs.forEach(s=>{ if(window.scrollY>=s.offsetTop-90) cur=s.id; });
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.style.color = a.getAttribute('href')==='#'+cur ? '#60a5fa' : '';
+    });
+  });
+</script>
+</body>
+</html>
